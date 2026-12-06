@@ -21,7 +21,7 @@ O protocolo combina **criptografia híbrida do lado do cliente (ECDH + AES-GCM),
   - [Aprofundamento na Criptografia](#aprofundamento-na-criptografia)
 - [Autenticação (Privy)](#autenticação-privy)
 - [Contratos Inteligentes](#contratos-inteligentes)
-- [Esquema do Banco de Dados](#esquema-de-banco-de-dados)
+- [Esquema do Banco de Dados](#esquema-do-banco-de-dados)
 - [Meta-Transações (EIP-2771)](#meta-transações-eip-2771)
 - [Guardião e Recuperação de Chaves](#guardião-e-recuperação-de-chaves)
 - [Interoperabilidade e Nós Distribuídos (Roadmap)](#interoperabilidade-e-nós-distribuídos-roadmap)
@@ -208,7 +208,7 @@ Quando um paciente compartilha com um médico:
 2. A nova `encrypted_key` é armazenada na tabela `permission_keys` e/ou é incluída em um código QR.
 3. `PermissionManager.grantPermission` on-chain registra a autorização.
 
-## 5. Respaldo e Recuperação de Chaves
+## 5. Backup e Recuperação de Chaves
 
 Para prevenir o bloqueio ao trocar de dispositivo:
 
@@ -282,7 +282,7 @@ Isso é essencial para pacientes que usam wallets embutidas e podem não possuir
 
 ---
 
-# Esquema de Base de Dados
+# Esquema do Banco de Dados
 
 HealthProof usa **Supabase (PostgreSQL)** para dados estruturados. Papéis, permissões e eventos de auditoria vivem on-chain; o banco de dados armazena metadados de criptografia e perfis de usuário.
 
@@ -353,7 +353,7 @@ const result = await grantPermissionOnChain({ request, ...payload });
 
 **Benefícios:**
 - Os pacientes não precisam de tokens HVE.
-- Os usuários de wallet embebida experimentam UX sem gás.
+- Os usuários de wallet embutida experimentam UX sem gás.
 - O relayer paga o gás, subsidiado pela rede ou pela instituição.
 
 ---
@@ -364,7 +364,7 @@ const result = await grantPermissionOnChain({ request, ...payload });
 
 Os pacientes podem designar **guardiões** (familiares de confiança ou médicos) que obtêm autoridade limitada:
 
-- **Futuro**: Participar na **recuperação por umbral Shamir Secret Sharing** (ex. 2-de-3 guardiões necessários para reconstruir a chave privada ECDH do paciente, se ele perder todos os seus dispositivos).
+- **Futuro**: Participar na **recuperação por limiar Shamir Secret Sharing** (ex. 2-de-3 guardiões necessários para reconstruir a chave privada ECDH do paciente, se ele perder todos os seus dispositivos).
 - **Acesso de emergência**: Um guardião pode ativar uma solicitação de permissão de emergência com time-lock, registrada imutavelmente em `AuditTrail`.
 
 ## Prevenção de Conflito de Chaves
